@@ -1,0 +1,24 @@
+@inherits TablerBaseComponent
+@namespace TabBlazor
+<ClickOutside OnClickOutside="OnClickOutside" Active="isExpanded">
+    <CascadingValue Name=Dropdown Value=this>
+    <HtmlElement Tag="@(Direction==DropdownDirection.Down ? "div": "span")"
+                 class="@ClassNames"
+                 @onclick="OnDropdownClick"
+                 @attributes="@UnmatchedParameters"
+                 ElementRefChanged="@(r => referenceEl = r)"
+                 style="@GetSyle()">
+
+
+        @ChildContent
+
+        @if (isExpanded)
+        {
+            <div @ref="popperEl" class="@(UsePopper ? "popper-host" : null)" @onclick:stopPropagation="true">
+                @DropdownTemplate
+            </div>
+
+        }
+    </HtmlElement>
+    </CascadingValue>
+</ClickOutside>

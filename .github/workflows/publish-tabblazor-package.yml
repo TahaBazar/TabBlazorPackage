@@ -1,0 +1,51 @@
+name: Publish TabBlazor package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - "src/TabBlazor/**"
+      - "version.json"
+      - ".github/workflows/publish-tabblazor-package.yml"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Pack
+        run: >
+          dotnet pack src\TabBlazor\TabBlazor.csproj
+          -c Release
+          -o artifacts\packages
+          -p:RepositoryUrl=https://github.com/TahaBazar/TabBlazorPackage
+          -p:PackageProjectUrl=https://github.com/TahaBazar/TabBlazorPackage
+
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: mici
+
+      - name: Publish to nuget.org
+        run: >
+          dotnet nuget push artifacts\packages\*.nupkg
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          --skip-duplicate

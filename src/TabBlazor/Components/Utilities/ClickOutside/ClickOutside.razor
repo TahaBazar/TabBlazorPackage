@@ -1,0 +1,10 @@
+﻿@inject IJSRuntime JSRuntime;
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@namespace TabBlazor
+
+
+<span id="@Id" @attributes="@Attributes" @onclick="AddClickOutsideHandler">
+    @ChildContent
+</span>
+

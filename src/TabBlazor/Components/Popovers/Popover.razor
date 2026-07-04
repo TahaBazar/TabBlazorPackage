@@ -1,0 +1,18 @@
+﻿@namespace TabBlazor
+
+<div class="popover-container">
+
+    <span  @onclick="TooglePopup">@ChildContent</span>
+ 
+
+
+    @if (showPopup)
+    {
+        <span class="popover">
+            @PopoverTemplate
+        </span>
+    }
+
+
+
+</div>
