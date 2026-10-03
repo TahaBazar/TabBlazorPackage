@@ -1,4 +1,4 @@
-﻿@typeparam TItem
+@typeparam TItem
 
 @if (Table.CurrentEditItem != null)
 {
@@ -28,8 +28,8 @@
             }
             <div class="form-footer">
                 <div class="d-flex">
-                    <Button BackgroundColor=TablerColor.Secondary OnClick="CancelEdit" Disabled="Table.IsSaving">لغو</Button>
-                    <button class="btn btn-primary ms-auto" type="submit" disabled="@(!Table.IsRowValid || Table.IsSaving)">ذخیره</button>
+                    <Button BackgroundColor=TablerColor.Secondary OnClick="CancelEdit" Disabled="Table.IsSaving">Cancel</Button>
+                    <button class="btn btn-primary ms-auto" type="submit" disabled="@(!Table.IsRowValid || Table.IsSaving)">Save</button>
                 </div>
             </div>
         </Dimmer>

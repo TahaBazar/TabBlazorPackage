@@ -12,7 +12,7 @@ it's `[Parameter]`/`[CascadingParameter]`, `EditorRequired`, default value, the
 declaring type for inherited params, and the XML summary. One read, no reflection or
 decompile needed. Schema: `tabblazor-component-api/v1`.
 
-- Package: `TabBlazor` (component library), `TabBlazor.QuickTable.EntityFramework` (optional EF Core integration)
+- Package: `tbptabblazor` (TahaBazar-maintained component library). The root namespace remains `TabBlazor`.
 - Root namespace: `TabBlazor`
 - Target: .NET 10, Blazor (Server + WebAssembly). `browser` is a supported platform.
 - UI base: [Tabler](https://preview.tabler.io/) (Bootstrap-based). Minimal JS interop.
@@ -37,9 +37,9 @@ decompile needed. Schema: `tabblazor-component-api/v1`.
 
 3. Reference styles + script in `App.razor` (Server) or `index.html` (WebAssembly):
    ```html
-   <link rel="stylesheet" href="https://unpkg.com/@tabler/core@1.4.0/dist/css/tabler.min.css" />
-   <link rel="stylesheet" href="_content/TabBlazor/css/tabblazor.min.css" />
-   <script src="_content/TabBlazor/js/tabblazor.js"></script>
+   <link rel="stylesheet" href="https://unpkg.com/@tabler/core@1.6.0/dist/css/tabler.min.css" />
+   <link rel="stylesheet" href="_content/tbptabblazor/css/tabblazor.min.css" />
+   <script src="_content/tbptabblazor/js/tabblazor.js"></script>
    ```
 
 ## Component conventions

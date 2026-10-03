@@ -1,4 +1,4 @@
-﻿@typeparam TableItem
+@typeparam TableItem
 @inherits EditRowBase<TableItem>
 
 @namespace  TabBlazor.Components.Tables
@@ -37,9 +37,9 @@
                     {
                         <span class="spinner-border spinner-border-sm me-1" role="status"></span>
                     }
-                    ذخیره
+                    Save
                 </button>
-                <button class="btn btn-secondary btn-sm" @onclick:stopPropagation type="button" @onclick="OnEditItemCanceled" disabled="@InlineEditTable.IsSaving">لغو</button>
+                <button class="btn btn-secondary btn-sm" @onclick:stopPropagation type="button" @onclick="OnEditItemCanceled" disabled="@InlineEditTable.IsSaving">Cancel</button>
             </div>
         </td>
 

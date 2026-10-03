@@ -12,6 +12,9 @@ namespace remains `TabBlazor`, but the NuGet package ID for this fork is
 - Pluggable form validation (DataAnnotations by default)
 - Modal and offcanvas services with async result patterns
 - Dark/light theme switch
+- Navbar folding, active-route expansion and viewport-safe flyouts
+- Tab preload, keep-alive, activation callbacks and URL deep links
+- Sparkline, Signal and Confetti components
 - Minimal JavaScript interop
 
 **[Original TabBlazor docs](https://tabblazor.com)** - **[This fork](https://github.com/TahaBazar/TabBlazorPackage)** - **[Upstream](https://github.com/TabBlazor/TabBlazor)**
@@ -40,7 +43,7 @@ Add to `_Imports.razor`:
 Reference styles and scripts in `App.razor` (or `index.html` for WebAssembly):
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@tabler/core@1.4.0/dist/css/tabler.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@tabler/core@1.6.0/dist/css/tabler.min.css" />
 <link rel="stylesheet" href="_content/tbptabblazor/css/tabblazor.min.css" />
 <script src="_content/tbptabblazor/js/tabblazor.js"></script>
 ```

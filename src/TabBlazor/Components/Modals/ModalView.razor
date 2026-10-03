@@ -1,7 +1,7 @@
-﻿@namespace TabBlazor
+@namespace TabBlazor
 @if (Options.Backdrop)
 {
-    <div class="modal-backdrop fade show" />
+    <div class="modal-backdrop fade show" style="z-index: @(modalViewSettings.ZIndex - 1)" />
 }
 
 
@@ -18,7 +18,7 @@
 
             @if (Options.ShowHeader)
             {
-                <div class="modal-header @(Options.Draggable ? "cursor-move": "")" dir="rtl">
+                <div class="modal-header @(Options.Draggable ? "cursor-move": "")">
                     <h5 class="modal-title">@Title</h5>
                     @if (Options.ShowCloseButton)
                     {

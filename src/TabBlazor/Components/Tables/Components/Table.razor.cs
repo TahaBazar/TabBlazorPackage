@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Options;
 using TabBlazor.Components.Modals;
@@ -378,7 +378,7 @@ namespace TabBlazor
             {
                 var result = await modalService.ShowDialogAsync(new DialogOptions
                 {
-                    MainText = "آیا مطمین به حذف هستید?",
+                    MainText = "Are you sure you want to delete?",
                     IconType = InternalIcons.Alert_triangle,
                     StatusColor = TablerColor.Danger
                 });

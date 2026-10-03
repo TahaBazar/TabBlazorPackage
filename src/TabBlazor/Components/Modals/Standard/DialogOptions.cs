@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,8 +12,8 @@ namespace TabBlazor.Components.Modals
         public string SubText { get; set; }
         public IIconType IconType { get; set; }
 
-        public string CancelText { get; set; } = "لغو";
-        public string OkText { get; set; } = "تایید";
+        public string CancelText { get; set; } = "Cancel";
+        public string OkText { get; set; } = "Ok";
 
         public TablerColor StatusColor = TablerColor.Default;
 

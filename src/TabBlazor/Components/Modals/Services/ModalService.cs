@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using System;
 using System.Collections.Generic;
@@ -12,15 +12,19 @@ namespace TabBlazor.Services
     public class ModalService : IModalService, IDisposable
     {
 
-        public ModalService(NavigationManager navigationManager)
+        public ModalService(NavigationManager navigationManager) : this(navigationManager, new OverlayLayerService())
+        {
+        }
+
+        public ModalService(NavigationManager navigationManager, OverlayLayerService overlayLayers)
         {
             this.navigationManager = navigationManager;
+            this.overlayLayers = overlayLayers;
             this.navigationManager.LocationChanged += LocationChanged;
         }
 
 
-        private int zIndex = 1200;
-        private const int zIndexIncrement = 10;
+        private readonly OverlayLayerService overlayLayers;
         private int topOffset;
         private const int topOffsetIncrement = 20;
 
@@ -28,12 +32,14 @@ namespace TabBlazor.Services
         private Stack<ModalModel> modals = new Stack<ModalModel>();
         internal ModalModel modalModel;
         private readonly NavigationManager navigationManager;
+        private string currentPath;
 
         public IEnumerable<ModalModel> Modals { get { return modals; } }
               
         public Task<ModalResult> ShowAsync<TComponent>(string title, RenderComponent<TComponent> component, ModalOptions modalOptions = null) where TComponent : IComponent
         {
             modalModel = new ModalModel(component.Contents, title, modalOptions);
+            currentPath = PathWithoutQuery(navigationManager.Uri);
             modals.Push(modalModel);
             OnChanged?.Invoke();
             return modalModel.Task;
@@ -49,8 +55,17 @@ namespace TabBlazor.Services
          
         private void LocationChanged(object sender, LocationChangedEventArgs e)
         {
-            CloseAll();
+            var path = PathWithoutQuery(e.Location);
+            var samePath = path == currentPath;
+            currentPath = path;
+
+            if (!samePath)
+            {
+                CloseAll();
+            }
         }
+
+        private static string PathWithoutQuery(string uri) => uri.Split('?', '#')[0];
 
         private void CloseAll()
         {
@@ -102,8 +117,7 @@ namespace TabBlazor.Services
 
         public ModalViewSettings RegisterModalView(ModalView modalView)
         {
-            var settings = new ModalViewSettings { TopOffset = topOffset, ZIndex = zIndex };
-            zIndex += zIndexIncrement;
+            var settings = new ModalViewSettings { TopOffset = topOffset, ZIndex = overlayLayers.Register(modalView) };
             topOffset += topOffsetIncrement;
 
             return settings;
@@ -111,7 +125,7 @@ namespace TabBlazor.Services
 
         public void UnRegisterModalView(ModalView modalView)
         {
-            zIndex -= zIndexIncrement;
+            overlayLayers.Unregister(modalView);
             topOffset -= topOffsetIncrement;
         }
             

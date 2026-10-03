@@ -1,9 +1,9 @@
-﻿@namespace TabBlazor
+@namespace TabBlazor
 @inherits TablerBaseComponent
 
 
 <li class="nav-item">
-    <a @onclick=Activate class="nav-link cursor-pointer @TitleCssClass" data-toggle="tab">
+    <a href="@Href" @onclick=Activate @onclick:preventDefault="PreventClickNavigation" @onkeydown=ActivateOnEnter tabindex="@TabIndex" class="nav-link cursor-pointer @TitleCssClass" data-toggle="tab" @attributes="PreloadHandlers">
         @if (Header != null)
         {
             @Header

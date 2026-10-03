@@ -1,11 +1,11 @@
-﻿@typeparam Item
+@typeparam Item
 
 @inherits PagerBase<Item>
 
 @if (Table.TotalCount >= 1 && Table.ShowFooter)
 {
     <div class="text-secondary">
-        @($"نمایش {FirstItemNumber} - {LastItemNumber} از {Table.TotalCount}")
+        @($"Showing {FirstItemNumber} - {LastItemNumber} of {Table.TotalCount}")
     </div>
     @if (ShowPageNumber)
     {
@@ -14,7 +14,7 @@
             {
                 <li class="page-item cursor-pointer" @onclick="@(() => Table.FirstPage())">
                     <a class="page-link">
-                        اولی
+                        First
                     </a>
                 </li>
                 <li class="page-item cursor-pointer" @onclick="@(() => Table.SetPage(Table.PageNumber-1))">
@@ -35,7 +35,7 @@
 
                 <li class="page-item cursor-pointer" @onclick="@(() => Table.LastPage())">
                     <a class="page-link">
-                        آخر
+                        Last
                     </a>
                 </li>
             }

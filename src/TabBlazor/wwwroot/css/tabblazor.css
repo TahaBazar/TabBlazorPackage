@@ -2,10 +2,6 @@
   margin-left: 1rem !important;
 }
 
-.progress-lg {
-  height: 0.8rem;
-}
-
 .tabicon {
   border: none;
   background: none;
@@ -50,17 +46,6 @@
 .badge.badge-md {
   font-size: 75%;
   font-weight: 400;
-}
-
-.badge-list {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: -0.25rem !important;
-  margin-right: -0.25rem;
-}
-
-.badge-list > * {
-  margin: 0 0.4rem 0.3rem 0 !important;
 }
 
 .modal-max {
@@ -289,6 +274,22 @@ Dimmer
 
 .icon.cursor-pointer {
   pointer-events: all;
+}
+
+.navbar.navbar-vertical.navbar-folded .navbar-collapse .nav-item > .dropdown-menu.show {
+  max-height: calc(100vh - 1rem);
+  overflow-y: auto;
+}
+
+.navbar.navbar-vertical.navbar-folded .navbar-collapse .nav-item > .dropdown-menu .dropdown-menu {
+  position: static;
+  inset: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 var(--tblr-dropdown-item-padding-x);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 /*# sourceMappingURL=tabblazor.css.map */

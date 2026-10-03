@@ -7,7 +7,9 @@ on:
       - master
     paths:
       - "src/TabBlazor/**"
+      - "tests/TabBlazor.Tests/**"
       - "version.json"
+      - "TabBlazor.sln"
       - ".github/workflows/publish-tabblazor-package.yml"
 
 permissions:
@@ -28,6 +30,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test TabBlazor.sln -c Release --nologo
 
       - name: Pack
         run: >

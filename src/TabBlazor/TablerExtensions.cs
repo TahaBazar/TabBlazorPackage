@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using TabBlazor.Components.Tables;
 using TabBlazor.Services;
 
@@ -27,9 +27,11 @@ namespace TabBlazor
             services
                 .AddScoped<ToastService>()
                 .AddScoped<TablerService>()
+                .AddScoped<OverlayLayerService>()
                 .AddScoped<IOffcanvasService, OffcanvasService>()
                 .AddScoped<IModalService, ModalService>()
                 .AddScoped<TableFilterService>()
+                .AddScoped<TabsUrlParameterRegistry>()
                 .AddScoped<IFormValidator, TablerDataAnnotationsValidator>()
                 .AddSingleton<FlagService>();
 
