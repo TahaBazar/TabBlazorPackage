@@ -59,19 +59,29 @@ window.tabBlazor = {
         document.body.removeChild(link);
     },
 
-    addResizeObserver: (element, dotNetReference) => {
-        const resizeObserver = new ResizeObserver(onResize);
-        resizeObserver.observe(element);
+    resizeObservers: new Map(),
 
-        function onResize(entries) {
-            const entry = entries[0];
-            console.log(entry);
-            const result = {
-                contentRect: entry.contentRect,
-            };
+    addResizeObserver: (element, dotNetReference, observerId = element) => {
+        if (!element) return;
 
-            dotNetReference.invokeMethodAsync("ElementResized", result);
-        }
+        const observers = window.tabBlazor.resizeObservers;
+        window.tabBlazor.removeResizeObserver(observerId);
+        const observer = new ResizeObserver(entries => {
+            if (observers.get(observerId) !== observer || !entries.length) return;
+
+            dotNetReference.invokeMethodAsync("ElementResized", { contentRect: entries[0].contentRect });
+        });
+        observer.observe(element);
+        observers.set(observerId, observer);
+    },
+
+    removeResizeObserver: (observerId) => {
+        const observers = window.tabBlazor.resizeObservers;
+        const observer = observers.get(observerId);
+        if (!observer) return;
+
+        observers.delete(observerId);
+        observer.disconnect();
     },
 
     preventDefaultKey: (element, event, keys) => {
