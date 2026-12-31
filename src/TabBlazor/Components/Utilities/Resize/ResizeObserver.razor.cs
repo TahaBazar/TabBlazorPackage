@@ -8,7 +8,7 @@ using Microsoft.JSInterop;
 
 namespace TabBlazor
 {
-    public partial class ResizeObserver : TablerBaseComponent
+    public partial class ResizeObserver : TablerBaseComponent, IAsyncDisposable
     {
         [Inject] private IJSRuntime jSRuntime { get; set; }
         [Parameter] public string Tag { get; set; } = "div";
@@ -18,13 +18,17 @@ namespace TabBlazor
 
 
         private ElementReference elementRef;
+        private readonly string _observerId = Guid.NewGuid().ToString();
+        private DotNetObjectReference<ResizeObserver> _dotNetReference;
+        private bool _disposed;
         private ResizeObserverEntry currentEntry;
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
-            if (firstRender)
+            if (firstRender && !_disposed)
             {
-                await jSRuntime.InvokeVoidAsync("tabBlazor.addResizeObserver", elementRef, DotNetObjectReference.Create(this));
+                _dotNetReference = DotNetObjectReference.Create(this);
+                await jSRuntime.InvokeVoidAsync("tabBlazor.addResizeObserver", elementRef, _dotNetReference, _observerId);
             }
         }
 
@@ -32,6 +36,26 @@ namespace TabBlazor
             .Add(BackgroundColor.GetColorClass("bg"))
             .Add(TextColor.GetColorClass("text"))
             .ToString();
+
+        public async ValueTask DisposeAsync()
+        {
+            if (_disposed) return;
+
+            _disposed = true;
+            if (_dotNetReference == null) return;
+
+            try
+            {
+                await jSRuntime.InvokeVoidAsync("tabBlazor.removeResizeObserver", _observerId);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+            finally
+            {
+                _dotNetReference.Dispose();
+            }
+        }
 
         [JSInvokable]
         public async Task ElementResized(ResizeObserverEntry resizeObserverEntry)

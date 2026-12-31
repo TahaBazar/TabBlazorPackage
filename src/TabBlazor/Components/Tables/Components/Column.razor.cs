@@ -19,6 +19,8 @@ namespace TabBlazor
         [Inject] protected TableFilterService FilterService { get; set; }
 
         private string _title;
+        private Expression<Func<Item, object>> _valueProperty;
+        private Func<Item, object> _getValue;
 
         /// <summary>The column header text. Falls back to the bound <see cref="Property"/> name when not set.</summary>
         [Parameter]
@@ -107,7 +109,12 @@ namespace TabBlazor
 
             Type = Property?.GetPropertyMemberInfo().GetMemberUnderlyingType();
 
-            PropertyNullSafe = (Expression<Func<Item, object>>)Property?.PropagateNull();
+            if (!ReferenceEquals(_valueProperty, Property))
+            {
+                PropertyNullSafe = (Expression<Func<Item, object>>)Property?.PropagateNull();
+                _valueProperty = Property;
+                _getValue = null;
+            }
 
         }
 
@@ -200,8 +207,8 @@ namespace TabBlazor
         {
             try
             {
-              return PropertyNullSafe.Compile().Invoke(item);
-               // return Property.Compile().Invoke(item);
+                _getValue ??= PropertyNullSafe?.Compile();
+                return _getValue?.Invoke(item);
             }
             catch (NullReferenceException)
             {

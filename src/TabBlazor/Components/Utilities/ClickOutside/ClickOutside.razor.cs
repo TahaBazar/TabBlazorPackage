@@ -81,6 +81,16 @@ public partial class ClickOutside
     }
 
     private bool? lastActive;
+    private DotNetObjectReference<ClickOutside> _dotNetReference;
+    private bool _disposed;
+
+    private ValueTask RegisterOutsideClickAsync(bool unregisterAfterClick)
+    {
+        if (_disposed) return ValueTask.CompletedTask;
+
+        _dotNetReference ??= DotNetObjectReference.Create(this);
+        return JSRuntime.InvokeVoidAsync("tabBlazor.clickOutsideHandler.addEvent", Id, unregisterAfterClick, _dotNetReference);
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -93,7 +103,7 @@ public partial class ClickOutside
                 lastActive = Active;
                 if (Active.Value)
                 {
-                    await JSRuntime.InvokeVoidAsync("tabBlazor.clickOutsideHandler.addEvent", Id, false, DotNetObjectReference.Create(this));
+                    await RegisterOutsideClickAsync(false);
                 }
                 else
                 {
@@ -106,18 +116,27 @@ public partial class ClickOutside
 
         if (firstRender && Strategy == RegisterStrategy.OnRender)
         {
-            await JSRuntime.InvokeVoidAsync("tabBlazor.clickOutsideHandler.addEvent", Id, Concurrence == ConcurrenceStrategy.One, DotNetObjectReference.Create(this));
+            await RegisterOutsideClickAsync(Concurrence == ConcurrenceStrategy.One);
         }
     }
 
     public async ValueTask DisposeAsync()
     {
+        if (_disposed) return;
+
+        _disposed = true;
+        if (_dotNetReference == null) return;
+
         try
         {
             await JSRuntime.InvokeVoidAsync("tabBlazor.clickOutsideHandler.removeEvent", Id);
         }
-        catch (Exception)
+        catch (JSDisconnectedException)
         {
+        }
+        finally
+        {
+            _dotNetReference.Dispose();
         }
     }
 
@@ -125,7 +144,7 @@ public partial class ClickOutside
     {
         if (!Active.HasValue && Strategy == RegisterStrategy.OnClick)
         {
-            await JSRuntime.InvokeVoidAsync("tabBlazor.clickOutsideHandler.addEvent", Id, Concurrence == ConcurrenceStrategy.One, DotNetObjectReference.Create(this));
+            await RegisterOutsideClickAsync(Concurrence == ConcurrenceStrategy.One);
         }
     }
 }

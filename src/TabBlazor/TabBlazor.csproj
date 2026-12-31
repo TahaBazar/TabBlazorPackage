@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <PackageId>tbptabblazor</PackageId>
     <Description>Blazor dashboard admin theme based on Tabler UI. Minimal Javascript</Description>
     <Authors>Javad Montazeri</Authors>
@@ -42,7 +42,7 @@
   <PropertyGroup>
     <ComponentApiGeneratorProject>$(MSBuildThisFileDirectory)..\..\tools\ComponentApiGenerator\ComponentApiGenerator.csproj</ComponentApiGeneratorProject>
     <ComponentApiManifest>$(MSBuildThisFileDirectory)componentapi.json</ComponentApiManifest>
-    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddComponentApiToPackage</TargetsForTfmSpecificContentInPackage>
+    <TargetsForTfmSpecificContentInPackage Condition="'$(TargetFramework)' == 'net10.0'">$(TargetsForTfmSpecificContentInPackage);AddComponentApiToPackage</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>
   <Target Name="GenerateComponentApi" DependsOnTargets="Build">
     <Exec Command="dotnet run --project &quot;$(ComponentApiGeneratorProject)&quot; -c $(Configuration) -- --assembly &quot;$(TargetPath)&quot; --xmldoc &quot;$(TargetDir)$(TargetName).xml&quot; --output &quot;$(ComponentApiManifest)&quot;" />
@@ -58,9 +58,11 @@
     <SupportedPlatform Include="browser" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="LinqKit.Core" Version="1.2.11" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.8" />
-    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.8" />
+    <PackageReference Include="LinqKit.Core" Version="1.3.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
   </ItemGroup>
   <ItemGroup>
     <None Include="compilerconfig.json" />
