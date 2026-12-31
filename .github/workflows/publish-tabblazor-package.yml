@@ -2,15 +2,6 @@ name: Publish TabBlazor package
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
-    paths:
-      - "src/TabBlazor/**"
-      - "tests/TabBlazor.Tests/**"
-      - "version.json"
-      - "TabBlazor.sln"
-      - ".github/workflows/publish-tabblazor-package.yml"
 
 permissions:
   contents: read
@@ -30,6 +21,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+          global-json-file: global.json
 
       - name: Test
         run: dotnet test TabBlazor.sln -c Release --nologo
